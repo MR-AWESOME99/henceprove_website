@@ -1,0 +1,39 @@
+const express = require('express');
+const router = express.Router();
+const Course = require('../models/Course');
+
+// Get all courses
+router.get('/', async (req, res) => {
+    try {
+        const courses = await Course.find({});
+        res.json(courses);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
+// Get single course
+router.get('/:id', async (req, res) => {
+    try {
+        const course = await Course.findById(req.params.id);
+        if (course) {
+            res.json(course);
+        } else {
+            res.status(404).json({ message: 'Course not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
+// Create course (Admin only - simplified for now)
+router.post('/', async (req, res) => {
+    try {
+        const course = await Course.create(req.body);
+        res.status(201).json(course);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
+module.exports = router;

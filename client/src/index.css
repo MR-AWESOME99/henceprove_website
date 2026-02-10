@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-brand-primary: #2563EB;
+    --color-brand-dark: #1D4ED8;
+    --color-bg-light: #EFF6FF;
+    --color-text-main: #111111;
+    --color-border: #E5E7EB;
+    --color-white: #FFFFFF;
+  }
+}
+
+body {
+  @apply bg-white text-[#111111] font-sans antialiased;
+}
+
+@layer utilities {
+  .interaction-hover {
+    @apply transition-all duration-300 ease-[cubic-bezier(0.22, 1, 0.36, 1)];
+  }
+
+  .interaction-hover:hover {
+    @apply bg-[#F0F7FF] -translate-y-1 shadow-lg border-blue-100;
+  }
+}
